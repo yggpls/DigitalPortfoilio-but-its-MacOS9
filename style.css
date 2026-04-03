@@ -1,0 +1,145 @@
+:root { --sys-font: "Geneva", "Tahoma", "Verdana", sans-serif; }
+* { box-sizing: border-box; cursor: default; user-select: none; }
+
+body, html {
+  margin: 0; padding: 0; height: 100vh;
+  background-color: #000; overflow: hidden;
+  font-family: var(--sys-font); -webkit-font-smoothing: none;
+}
+
+#desktop { height: 100vh; padding: 10px; display: flex; flex-direction: column; }
+
+#stage {
+  flex-grow: 1; background-color: #808080;
+  border: 2px solid #333; border-radius: 6px;
+  position: relative; overflow: hidden;
+}
+
+.navbar {
+  background: white; height: 24px; display: flex;
+  align-items: center; padding: 0 10px;
+  border-bottom: 2px solid black; font-size: 12px; font-weight: bold;
+  z-index: 9999;
+}
+
+.nav-item { padding: 0 12px; height: 100%; display: flex; align-items: center; cursor: pointer; }
+.nav-item:hover { background: black; color: white; }
+.clock { margin-left: auto; font-size: 11px; }
+
+/* Window Styles */
+.mac-window {
+  position: absolute; background: white;
+  display: flex; flex-direction: column;
+  box-shadow: 0 0 0 1px black, 5px 5px 0 rgba(0,0,0,0.3);
+  min-width: 250px; min-height: 150px;
+}
+
+.title-bar {
+  height: 22px; border-bottom: 1px solid black;
+  display: flex; align-items: center; padding: 0 6px;
+  background: white; cursor: grab;
+}
+
+.close-btn { width: 14px; height: 14px; border: 1px solid black; background: white; cursor: pointer; }
+.lines {
+  flex-grow: 1; height: 12px; margin: 0 10px;
+  background: repeating-linear-gradient(to bottom, black 0px, black 1px, transparent 1px, transparent 2px);
+}
+
+.win-title { font-size: 10px; font-weight: bold; text-transform: uppercase; }
+
+.content-area { 
+  flex-grow: 1; padding: 20px; overflow-y: auto; 
+  font-size: 13px; line-height: 1.5; color: #222;
+  position: relative;
+}
+
+.resizer {
+  width: 16px; height: 16px; position: absolute; bottom: 0; right: 0;
+  background: repeating-linear-gradient(135deg, #000 0, #000 1px, transparent 1px, transparent 4px);
+  cursor: nwse-resize; border-left: 1px solid black; border-top: 1px solid black;
+}
+
+/* Icon Styles */
+.icon { position: absolute; width: 70px; text-align: center; font-size: 11px; color: black; cursor: pointer; }
+.icon-box { width: 34px; height: 34px; margin: 0 auto 5px; display: flex; align-items: center; justify-content: center; }
+
+/* CSS-Only Folder */
+.folder-draw {
+  width: 28px; height: 20px; background: white; border: 1px solid black; position: relative; box-shadow: 1.5px 1.5px 0 black;
+}
+.folder-draw::before {
+  content: ""; position: absolute; top: -4px; left: -1px; width: 10px; height: 4px;
+  background: white; border: 1px solid black; border-bottom: none;
+}
+
+/* Draggable File Icons (Inside Finder) */
+.file-icon {
+  position: absolute; width: 75px; display: flex; flex-direction: column;
+  align-items: center; text-align: center; cursor: grab; padding: 5px;
+}
+.file-icon:active { cursor: grabbing; }
+.file-icon span { font-size: 10px; margin-top: 4px; padding: 0 2px; }
+.file-icon:active span { background: black; color: white; }
+
+/* CSS-Only Text File */
+.text-file-draw {
+  width: 20px; height: 26px; background: white; border: 1px solid black; position: relative;
+}
+.text-file-draw::after {
+  content: ""; position: absolute; top: -1px; right: -1px; width: 6px; height: 6px;
+  background: white; border-left: 1px solid black; border-bottom: 1px solid black;
+}
+
+h2 { font-size: 18px; margin: 0 0 10px 0; border-bottom: 2px solid black; }
+
+/* Profile Image (About Me) */
+.profile-img {
+  float: left;
+  width: 100px;
+  height: 100px;
+  margin-right: 15px;
+  margin-bottom: 10px;
+  border: 1px solid black;
+  background: white;
+  padding: 2px;
+  box-shadow: 2px 2px 0 black;
+}
+
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Project Screenshots (Full Width) */
+.project-screenshot {
+  width: 100%;
+  margin-top: 15px;
+  border: 1px solid black;
+  background: white;
+  padding: 2px;
+  box-shadow: 2px 2px 0 black;
+  display: block;
+}
+
+.project-screenshot img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hyperlink Styling */
+.project-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.project-link:hover {
+  background: black;
+  color: white;
+}

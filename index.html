@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arjun Bandla | Portfolio</title>
+    <link rel="icon" href="icon2.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="desktop">
+  <div id="stage">
+    <div class="navbar">
+      <div class="nav-item" onclick="createWindow('about')">About Me</div>
+      <div class="nav-item" onclick="createWindow('portfolio_finder')">Portfolio</div>
+      <div class="nav-item" onclick="createWindow('resume')">Resume</div>
+      <div class="clock" id="clk">--:-- --</div>
+    </div>
+
+    <div class="icon" style="top: 40px; right: 20px;">
+      <div class="icon-box">
+        <img src="icon.png" style="width:100%;" onerror="this.style.display='none'">
+      </div>
+      Emerald HD
+    </div>
+
+    <div class="icon" style="top: 120px; right: 20px;" ondblclick="createWindow('portfolio_finder')">
+      <div class="icon-box">
+        <div class="folder-draw"></div>
+      </div>
+      Portfolio
+    </div>
+
+    <div class="icon" style="top: 200px; right: 20px;" ondblclick="createWindow('finder')">
+      <div class="icon-box">
+        <div class="folder-draw"></div>
+      </div>
+      Projects
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
